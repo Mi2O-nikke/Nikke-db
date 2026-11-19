@@ -204,6 +204,7 @@ import side04 from '@/utils/json/Gallery/side04.json'
 import side05 from '@/utils/json/Gallery/side05.json'
 import side06 from '@/utils/json/Gallery/side06.json'
 import sineditor from '@/utils/json/Gallery/sineditor.json'
+import skyontherock from '@/utils/json/Gallery/skyontherock.json'
 import snowfalloasis from '@/utils/json/Gallery/snowfalloasis.json'
 import staranis from '@/utils/json/Gallery/staranis.json'
 import story1 from '@/utils/json/Gallery/story1.json'
@@ -527,6 +528,7 @@ const buttonListEvents = [
   { data: seayouagain },
   { data: secondquest },
   { data: sineditor },
+  { data: skyontherock },
   { data: snowfalloasis },
   { data: staranis },
   { data: terminusticket },

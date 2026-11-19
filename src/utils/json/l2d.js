@@ -557,7 +557,7 @@ const l2dGroups = {
   ],
 
   'Over the Horizon': [
-    ['c530', 'Sky'],
+    ['c530', 'Sky', 'ac:3d8,3o14|re:2d3,4d1', 'sc:0.24,0,140|co:0.65,120,30', 'sr'],
     ['c531', 'Cielo'],
     ['c532', 'Sora', 'ac:1d3,2d1,3d1,4d8,5d1|re:1d3,2d1', 'sc:0.27,0,30'],
     ['c532_01', 'Sora Spring Flight', 'ac:1d5,3d15,5d5,6d5'],
@@ -694,8 +694,8 @@ const l2dGroups = {
     ['c020', 'Delta', 'ac:1d3,3d3|re:2d3'],
     ['c022', 'Signal', 'ac:1d3,2d5', 'fb:0.25,25,-80|sc:0.25,0,30'],
     ['c022_01', 'Signal Dramatic Chocolate', 'ac:4d5,5d3', 'fb:0.25,0,-80'],
-    ['c023', 'Delta: Ninja Thief', 'ac:2d5,3o3|re:2d5', 'fb:0,60|sc:0.28,0,-20'],
-    ['c023_01', 'Delta: Ninja Thief Christmas'],
+    ['c023', 'Delta: Ninja Thief', 'ac:2d5,3o3|re:2d5', 'fb:0,60|sc:0.28,0,-20|co:0.45,-60,-40', 'mg'],
+    ['c023_01', 'Delta: Ninja Thief Undercover Santa', 'ac:2d3,2o10,3o8,5d5', 'fb:0.221,43,-20'],
   ],
 
   'Triangle': [
@@ -845,6 +845,7 @@ const l2dGroups = {
     ['c9024', 'Yoyo'],
     ['c9026', 'Amy'],
     ['c9028', 'Hope'],
+    ['c9045', 'Sephie'],
   ],
 
   _Other: [
@@ -1173,6 +1174,7 @@ const l2dGroups = {
     ['marian_01', 'MARIA-n 1', '', 'fb:0.4,-60,-20'],
     ['marian_16_3', 'MARIA-n 2'],
     ['fadingaffection_01', 'MARIA-n 3'],
+    ['skyontherock', 'Sky on the Rock', '', 'fb:0.26,0,-10'],
   ],
 
   '__Story': [
@@ -1232,6 +1234,7 @@ const voiceGroupOverrides = {
   'c016': ['c016_03'],
   'c018': ['c018_01'],
   'c022': ['c022_01'],
+  'c023': ['c023_01'],
   'c030': ['c030_01', 'c030_02'],
   'c032': ['c032_01'],
   'c041': ['c041_01'],
@@ -1378,6 +1381,7 @@ const specialClickAnimations = {
   'c9039': ['special'],
   'c9041': ['worry'],
   'c9042': ['smile'],
+  'c9045': ['sad'],
   'ce009_char_01': ['down_move'],
   'ce009_char_02': ['down_move'],
   'ce009_char_03': ['down_move'],
@@ -1614,6 +1618,12 @@ const charactersWithDualLayer = {
     ]
   },
   'c023': {
+    layers: [
+      { idle: 'idle', skillcut: 'skillcut_1', zIndex: 1 },
+      { idle: 'idle', skillcut: 'skillcut_2', zIndex: 1000 },
+    ]
+  },
+  'c023_01': {
     layers: [
       { idle: 'idle', skillcut: 'skillcut_1', zIndex: 1 },
       { idle: 'idle', skillcut: 'skillcut_2', zIndex: 1000 },
@@ -1863,6 +1873,8 @@ const charactersWithDualLayer = {
 
 // fix chara freeze motion bug for skip aim_fire_hair
 const skipBonusAnimationCharacters = [
+  'c023',
+  'c023_01',
   'c270_01',
 ]
 
