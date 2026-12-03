@@ -136,6 +136,7 @@ import ButtonTemplate from '@/components/common/Gallery/ButtonTemplate.vue'
 
 import _2x2love from '@/utils/json/Gallery/2x2love.json'
 import _4koma_en from '@/utils/json/Gallery/4koma_en.json'
+import acpuhohoholdit from '@/utils/json/Gallery/acpuhohoholdit.json'
 import _4koma_jp from '@/utils/json/Gallery/4koma_jp.json'
 import _4koma_kr from '@/utils/json/Gallery/4koma_kr.json'
 import _4koma_zh from '@/utils/json/Gallery/4koma_zh.json'
@@ -475,6 +476,7 @@ const buttonListSideStory = [
 
 const buttonListEvents = [
   { data: _2x2love },
+  { data: acpuhohoholdit },
   { data: absolute },
   { data: arkguardian },
   { data: arkranger },

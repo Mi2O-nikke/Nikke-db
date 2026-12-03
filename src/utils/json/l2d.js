@@ -221,12 +221,14 @@ const l2dGroups = {
   ],
 
   'A.C.P.U.': [
-    ['c030', 'Poli', 're:1d4,2d2', 'fb:0,80|sc:0.36,0,30|co:0.4,-40,40', 'sg'],
-    ['c030_01', 'Poli Sweet Holic', '', 'fb:0,0'],
-    ['c030_02', 'Poli Cheer Up Police', 'ac:2o5,4o8', 'fb:0,-30'],
+    ['c030', 'Poli', 're:1d4,2d2', 'fb:0,110|sc:0.36,0,30|co:0.4,-40,40', 'sg'],
+    ['c030_01', 'Poli Sweet Holic', '', 'fb:0,30'],
+    ['c030_02', 'Poli Cheer Up Police', 'ac:2o5,4o8', 'fb:0,0'],
+    ['c030_03', 'Poli ?', '', 'fb:0.215,120,-10'],
     ['c032', 'Miranda', 'ac:1d5|re:2d2', 'sc:0.23,0,60|co:0.35,-160', 'ti:0,0.55,g'],
     ['c032_01', 'Miranda Thief of Justice', 'ac:1d5,1o9', 'fb:0.22,0,-20'],
     ['c033', 'Quiry', 'ac:2d4|re:1d5,3d1', 'sc:0.27,0,150|co:0.4,-60,30', 'rl'],
+    ['c034', 'Quiry: Blind Rudolph', '', 'fb:0.21,30', 'mg'],
     ['favorite_c030', 'Poli@Favorite', '', 'fb:0.26,30'],
     ['favorite_c032', 'Miranda@Favorite', 'ac:2o5', 'fb:0.32,60'],
   ],
@@ -266,6 +268,7 @@ const l2dGroups = {
     ['c354', 'Mast: Romantic Maid', 're:2d5,3d3', 'sc:0.24,0,90|co:0.35,-100,40', 'mg'],
     ['c354_01', 'Mast: Romantic Maid Tea Service', 'ac:2o8,5d2', 'fb:0.22,30,-20|sc:0.23,0,20|co:0.385,-60,60'],
     ['c355', 'Anchor: Innocent Maid', 'ac:6d5|re:2d2', 'fb:0.23,60,10|sc:0.3,0,100|co:0.36,-190,10', 'rl'],
+    ['c355_01', 'Anchor: Innocent Maid ?', '', 'fb:0.21,0,10'],
     ['favorite_c352', 'Helm@Favorite', 'ac:1o5,3d5,4o5', 'fb:0.34,60'],
   ],
 
@@ -314,6 +317,7 @@ const l2dGroups = {
     ['c520_01', 'Bready Frosty Bite', 'ac:3d5,4d5,5d5'],
     ['c521', 'Crust', 'ac:1o12|re:2d5,3d2', 'sc:0.25'],
     ['c521_01', 'Crust Treat Chef', 'ac:1d3,4o8'],
+    ['c522', 'Bready: Santa Stollen', ''],
   ],
 
   'Counters': [
@@ -712,6 +716,7 @@ const l2dGroups = {
   'Underworld Queen': [
     ['c280', 'Rosanna', 'ac:1d3,3d3,3o11|re:3d3', 'sc:0.67,900,-400'],
     ['c280_01', 'Rosanna Ms. Dangerous', 'ac:1d3,2o9,5d2'],
+    ['c280_02', 'Rosanna Veiled Peony', '', 'fb:0,90|sc:0.22'],
     ['c281', 'Moran', 're:2d3', 'sc:0.6,750,60'],
     ['c281_01', 'Moran Off-Duty Queen', 'ac:4d5', 'fb:0,65'],
     ['c281_02', 'Moran King of Flowers', 'ac:1d3,2o7', 'fb:0.23|sc:0.28,0,30'],
@@ -846,6 +851,7 @@ const l2dGroups = {
     ['c9026', 'Amy'],
     ['c9028', 'Hope'],
     ['c9045', 'Sephie'],
+    ['c9043', 'npc ?'],
   ],
 
   _Other: [
@@ -913,6 +919,7 @@ const l2dGroups = {
     ['c9035', 'Penguin No.2'],
     ['c9036', 'Penguin No.3'],
     ['c9037', 'Penguin No.4'],
+    ['c9044', 'npc ?'],
     ['azxservicetime_1', 'AZX: Soline 1'],
     ['azxservicetime_2', 'AZX: Soline 2'],
     ['azxservicetime_4', 'AZX: Diesel 1'],
@@ -1175,6 +1182,12 @@ const l2dGroups = {
     ['marian_16_3', 'MARIA-n 2'],
     ['fadingaffection_01', 'MARIA-n 3'],
     ['skyontherock', 'Sky on the Rock', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_01', 'A.C.P.U.! HO HO HOLD IT!', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_02_bready', 'A.C.P.U.! HO HO HOLD IT! Bready', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_02_quiry', 'A.C.P.U.! HO HO HOLD IT! Quiry', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_03_kiri', 'A.C.P.U.! HO HO HOLD IT! Kiri', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_03_rosanna', 'A.C.P.U.! HO HO HOLD IT! Rosanna', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_09', 'A.C.P.U.! HO HO HOLD IT!', '', 'fb:0.4,120,-10'],
   ],
 
   '__Story': [
@@ -1381,6 +1394,7 @@ const specialClickAnimations = {
   'c9039': ['special'],
   'c9041': ['worry'],
   'c9042': ['smile'],
+  'c9043': ['angry'],
   'c9045': ['sad'],
   'ce009_char_01': ['down_move'],
   'ce009_char_02': ['down_move'],
@@ -1416,9 +1430,9 @@ const specialClickAnimations = {
 
 //chara have foreground and background
 const charactersWithFgBgOverlays = [
-  'c019_01',
+  'c019_01', 'c034',
   'c103', 'c105', 'c017_01', 'c017_02', 
-  'c223_02', 'c262_01',
+  'c223_02', 'c262_01', 'c280_02',
   'c441', 'c450_03', 'c451_03', 'c471_01',
   'c511_03', 'c513_03', 'c515', 'c580_01', 'c582_01',
   'c600', 'c601',
