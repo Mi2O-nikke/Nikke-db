@@ -208,17 +208,17 @@ const convertL2dData = (groups) => {
 const l2dGroups = {
 
 
-  // '777': [
-  //   ['c270', 'Blanc', '', 'sc:0.49,-200,490|co:0.6,30,30', 'ar'],
-  //   ['c270_01', 'Blanc White Rabbit', 'ac:3d15', 'co:0.4,-150,60'],
-  //   ['c270_02', 'Blanc No.77 Batter', 'ac:3d5,3o12', 'co:0.6,30,45'],
-  //   ['c270_03', 'Blanc Fortune Express', 'ac:1d5,1o11,2o1,4d10', 'sc:0.2|co:0.6,-5,60'],
-  //   ['c271', 'Noir', 'ac:2d5|re:4d2', 'sc:0.34,0,100|co:0.4,-120,40', 'sg'],
-  //   ['c271_01', 'Noir Black Rabbit', 'ac:3d5,5d5', 'co:0.46,-100,30'],
-  //   ['c271_02', 'Noir Baseball Cheerleader', '', 'co:0.42,-160,20'],
-  //   ['c272', 'Rouge', 'ac:1d5|re:1d5,2d5', 'fb:0,50|sc:0.24,0,50|co:0.5,60,10', 'sr'],
-  //   ['c272_01', 'Rouge Unlucky Rabbit', 'ac:2d10,3d3', 'fb:0.28,0,50|sc:0.24,0,50|co:0.5,60,-15'],
-  // ],
+  '777': [
+    ['c270', 'Blanc', '', 'sc:0.49,-200,490|co:0.6,30,30', 'ar'],
+    ['c270_01', 'Blanc White Rabbit', 'ac:3d15', 'co:0.4,-150,60'],
+    ['c270_02', 'Blanc No.77 Batter', 'ac:3d5,3o12', 'co:0.6,30,45'],
+    ['c270_03', 'Blanc Fortune Express', 'ac:1d5,1o11,2o1,4d10', 'sc:0.2|co:0.6,-5,60'],
+    ['c271', 'Noir', 'ac:2d5|re:4d2', 'sc:0.34,0,100|co:0.4,-120,40', 'sg'],
+    ['c271_01', 'Noir Black Rabbit', 'ac:3d5,5d5', 'co:0.46,-100,30'],
+    ['c271_02', 'Noir Baseball Cheerleader', '', 'co:0.42,-160,20'],
+    ['c272', 'Rouge', 'ac:1d5|re:1d5,2d5', 'fb:0,50|sc:0.24,0,50|co:0.5,60,10', 'sr'],
+    ['c272_01', 'Rouge Unlucky Rabbit', 'ac:2d10,3d3', 'fb:0.28,0,50|sc:0.24,0,50|co:0.5,60,-15'],
+  ],
 
   'A.C.P.U.': [
     ['c030', 'Poli', 're:1d4,2d2', 'fb:0,110|sc:0.36,0,30|co:0.45,-40,40', 'sg'],
@@ -938,9 +938,9 @@ const l2dGroups = {
     ['ce009_enemy_phantom', 'Smol: Phantom'],
     ['ce009_enemy_poli', 'Smol: Poli'],
     ['ce009_enemy_quency', 'Smol: Quency'],
-    ['mpd_c034', 'mpd Quiry'],
-    ['mpd_c280_02', 'mpd Rosanna'],
-    ['mpd_c522', 'mpd Bready'],
+    ['mpd_c034', 'mpd Quiry', '', 'fb:0,30'],
+    ['mpd_c280_02', 'mpd Rosanna', '', 'fb:0,30'],
+    ['mpd_c522', 'mpd Bready', '', 'fb:0.26,-200'],
     ['smol_ade', 'Smol: Ade'],
     ['smol_anchor', 'Smol: Anchor'],
     ['smol_anchor_pirate', 'Smol: Anchor Pirate'],
@@ -1185,13 +1185,11 @@ const l2dGroups = {
     ['marian_16_3', 'MARIA-n 2'],
     ['fadingaffection_01', 'MARIA-n 3'],
     ['skyontherock', 'Sky on the Rock', '', 'fb:0.26,0,-10'],
-    ['acpuhohoholdit_01', 'A.C.P.U.! HO HO HOLD IT!', '', 'fb:0.26,0,-10'],
-    ['acpuhohoholdit_02_bready', 'A.C.P.U.! HO HO HOLD IT! Bready', '', 'fb:0.26,0,-10'],
-    ['acpuhohoholdit_02_quiry', 'A.C.P.U.! HO HO HOLD IT! Quiry', '', 'fb:0.26,0,-10'],
+    ['acpuhohoholdit_01', 'A.C.P.U.! HO HO HOLD IT! 1', '', 'fb:0.26,0,-10'],
     ['acpuhohoholdit_03_kiri', 'A.C.P.U.! HO HO HOLD IT! Kiri', '', 'fb:0.26,0,-10'],
     ['acpuhohoholdit_03_rosanna', 'A.C.P.U.! HO HO HOLD IT! Rosanna', '', 'fb:0.26,0,-10'],
-    ['acpuhohoholdit_09', 'A.C.P.U.! HO HO HOLD IT!', '', 'fb:0.4,120,-10'],
-    ['acpuhohoholdit_title1', 'A.C.P.U.! HO HO HOLD IT! title 1'],
+    ['acpuhohoholdit_09', 'A.C.P.U.! HO HO HOLD IT! 2', '', 'fb:0.4,120,-10'],
+    ['acpuhohoholdit_title1', 'A.C.P.U.! HO HO HOLD IT! title 1', '', 'fb:0.23,-170,40'],
   ],
 
   '__Story': [
@@ -1418,6 +1416,9 @@ const specialClickAnimations = {
   'favorite_c390': ['expression_0'],
   'favorite_c411': ['expression_0'],
   'favorite_c580': ['expression_0'],
+  'mpd_c034': ['turn_around_special'],
+  'mpd_c280_02': ['turn_around_special'],
+  'mpd_c522': ['turn_around_special'],
   'tcr_monster_ade': ['die'],
   'tcr_monster_alice': ['jump_loop'],
   'tcr_monster_blanc': ['die'],
@@ -1442,7 +1443,21 @@ const charactersWithFgBgOverlays = [
   'c511_03', 'c513_03', 'c515', 'c580_01', 'c582_01',
   'c600', 'c601',
   'c870_02', 'c871', 'c871_01', 'c871_02', 'c872',
+  'acpuhohoholdit_title1',
 ]
+
+const overlayLayerConfig = {
+  'acpuhohoholdit_title1': {
+    bg: { scale: 1, offsetX: 0, offsetY: 10, zIndex: 0 },
+  },
+}
+
+const imageOverlayConfig = {
+  'acpuhohoholdit_title1': [
+    { image: '1.png', scale: 1.1, offsetX: 20, offsetY: 0, zIndex: 1 },
+    { image: '2.png', scale: 1.05, offsetX: 9, offsetY: 0, zIndex: -1 },
+  ],
+}
 
 //skillcut click if other than skillcut_all, skillcut_0, skillcut_1, skill_cut, skillcut
 const skillcutConfig = {
@@ -2070,5 +2085,5 @@ l2dData.forEach((character) => {
   }
 })
 
-export { voiceMap, voiceGroupOverrides, setCustomZoom, customZoomSettings, specialClickAnimations, actionSoundConfig, reloadSoundConfig, charactersWithFgBgOverlays, charactersWithDualLayer, skillcutAnimationOverrides, skillcutConfig, skipBonusAnimationCharacters }
+export { voiceMap, voiceGroupOverrides, setCustomZoom, customZoomSettings, specialClickAnimations, actionSoundConfig, reloadSoundConfig, charactersWithFgBgOverlays, overlayLayerConfig, imageOverlayConfig, charactersWithDualLayer, skillcutAnimationOverrides, skillcutConfig, skipBonusAnimationCharacters }
 export default l2dData

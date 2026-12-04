@@ -8,7 +8,13 @@
          @error="() => { backgroundImageUrl = null }"
          style="display: none !important;" 
          @load="(e) => { (e.target as HTMLElement).style.display = ''; }" />
+    
+    <!-- Foreground image overlays (on top of spine) -->
+    <div id="image-overlay-fg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100;"></div>
   </div>
+  
+  <!-- Background image overlays (behind spine) -->
+  <div id="image-overlay-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -100;"></div>
 </template>
 
 <script setup lang="ts">
@@ -22,7 +28,7 @@ import spine41 from '@/utils/spine/spine-player4.1'
 
 import { globalParams, messagesEnum } from '@/utils/enum/globalParams'
 import type { AttachmentInterface, AttachmentItemColorInterface } from '@/utils/interfaces/live2d'
-import { specialClickAnimations, charactersWithFgBgOverlays, charactersWithDualLayer, skillcutAnimationOverrides, skillcutConfig, characterSkins, characterFullbodySkins, characterDefaultAnimations, voiceGroupOverrides } from '@/utils/json/l2d'
+import { specialClickAnimations, charactersWithFgBgOverlays, charactersWithDualLayer, skillcutAnimationOverrides, skillcutConfig, characterSkins, characterFullbodySkins, characterDefaultAnimations, voiceGroupOverrides, imageOverlayConfig } from '@/utils/json/l2d'
 import { preloadCoverModeAssets, preloadSkillcutModeAssets, isPreloaded } from '@/utils/spine/preloadManager'
 import { preloadFullbodyModeAssets } from '@/utils/spine/preloadManager'
 
@@ -124,6 +130,48 @@ const getSpineViewport = (pose?: string) => {
 
 const spineScale = 1.2
 
+// Load image overlays for a character
+const loadImageOverlays = (characterId: string) => {
+  const imgConfig = imageOverlayConfig[characterId]
+  if (!imgConfig || !Array.isArray(imgConfig)) {
+    return
+  }
+  
+  // Wait a bit for DOM to be ready
+  setTimeout(() => {
+    for (const cfg of imgConfig) {
+      try {
+        const img = document.createElement('img')
+        img.src = `/assets/l2d/${characterId}/${cfg.image}`
+        img.style.position = 'absolute'
+        img.style.left = '50%'
+        img.style.top = '50%'
+        img.style.transform = `translate(calc(-50% + ${cfg.offsetX ?? 0}px), calc(-50% + ${cfg.offsetY ?? 0}px)) scale(${cfg.scale ?? 1})`
+        img.style.pointerEvents = 'none'
+        img.style.width = 'auto'
+        img.style.height = 'auto'
+        
+        // Determine which container to use based on zIndex
+        if (cfg.zIndex === 1) {
+          // Foreground - on top
+          const fgContainer = document.querySelector('#image-overlay-fg') as HTMLElement
+          if (fgContainer) {
+            fgContainer.appendChild(img)
+          }
+        } else if (cfg.zIndex === -1) {
+          // Background - behind
+          const bgContainer = document.querySelector('#image-overlay-bg') as HTMLElement
+          if (bgContainer) {
+            bgContainer.appendChild(img)
+          }
+        }
+      } catch (e) {
+        console.warn(`Failed to load image: ${cfg.image}`, e)
+      }
+    }
+  }, 100)
+}
+
 // Track if we're currently preloading
 let isCurrentlyPreloading = false
 
@@ -155,11 +203,20 @@ onMounted(() => {
 watch(
   () => market.live2d.current_id,
   async () => {
+    // Clear image overlays when switching characters
+    const fgContainer = document.querySelector('#image-overlay-fg') as HTMLElement
+    const bgContainer = document.querySelector('#image-overlay-bg') as HTMLElement
+    if (fgContainer) fgContainer.innerHTML = ''
+    if (bgContainer) bgContainer.innerHTML = ''
+    
+    // Load images for this character
+    loadImageOverlays(market.live2d.current_id)
+    
     // Start preload and WAIT for it to complete before continuing
     try {
       await preloadForCurrentState()
     } catch (e) {
-      console.warn('[Preload] Preload error, continuing anyway:', e)
+      // Silently ignore preload errors and continue
     }
   }
 )
@@ -173,7 +230,7 @@ watch(
       try {
         await preloadForCurrentState()
       } catch (e) {
-        console.warn('[Preload] Skillcut preload error:', e)
+        // Silently ignore preload errors and continue
       }
     } else {
       // For other poses, preload in background (don't wait)
