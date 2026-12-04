@@ -2513,8 +2513,21 @@ const playSkillcutSound = async () => {
       return selfPath
     }
     
-    // For overlay sound (ult_cutscene), always use base character's FX
-    // FX files are shared and stored only in the base character's folder
+    // For overlay sound (ult_cutscene), try variant first, then fallback to base
+    if (baseCharId !== charId) {
+      const variantFxPath = `/assets/l2d/${charId}/voice/fx/${charId}_ult_cutscene.ogg`
+      
+      try {
+        const response = await fetch(variantFxPath, { method: 'HEAD' })
+        if (response.ok) {
+          return variantFxPath // Has its own file, use it
+        }
+      } catch (e) {
+        // File doesn't exist, will fall back below
+      }
+    }
+    
+    // Doesn't have own file, use base character's FX
     const baseFxPath = `/assets/l2d/${baseCharId}/voice/fx/${baseCharId}_ult_cutscene.ogg`
     return baseFxPath
   }
